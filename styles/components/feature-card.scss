@@ -1,0 +1,33 @@
+@use "../variables" as *;
+
+
+.feature-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  &__icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+
+  &__title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  &__description {
+    color: $text-secondary;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    flex: 1;
+    margin-bottom: 16px;
+  }
+
+  &__link {
+    color: $primary;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+}

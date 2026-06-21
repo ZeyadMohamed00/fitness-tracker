@@ -1,0 +1,37 @@
+@use "../variables" as *;
+
+.workouts__filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.workouts__filter {
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  color: $text-secondary;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: $transition;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: $text;
+  }
+
+  &--active {
+    background: $primary;
+    color: white;
+
+    &:hover {
+      background: $secondary;
+      color: white;
+    }
+  }
+}
+
+.workouts__grid {
+  margin-bottom: 40px;
+}

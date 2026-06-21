@@ -1,0 +1,82 @@
+@use "../variables" as *;
+
+.meal-card {
+  display: flex;
+  flex-direction: column;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  &__type {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $primary;
+    margin-bottom: 6px;
+  }
+
+  &__name {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  &__time {
+    font-size: 0.8rem;
+    color: $text-muted;
+    white-space: nowrap;
+  }
+
+  &__calories {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 16px;
+
+    span {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: $primary;
+    }
+
+    small {
+      color: $text-muted;
+      font-size: 0.875rem;
+    }
+  }
+
+  &__macros {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid $border;
+  }
+
+  &__macro {
+    text-align: center;
+  }
+
+  &__macro-value {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  &__macro-label {
+    font-size: 0.7rem;
+    color: $text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__delete {
+    align-self: flex-end;
+    margin-top: 16px;
+  }
+}

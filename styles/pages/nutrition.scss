@@ -1,0 +1,25 @@
+@use "../variables" as *;
+
+.nutrition__summary {
+  margin-bottom: 40px;
+
+  h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+}
+
+.nutrition__macros {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nutrition__meals {
+  h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+}

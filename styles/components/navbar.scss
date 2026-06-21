@@ -1,0 +1,82 @@
+@use "../variables" as *;
+
+.navbar {
+  height: 80px;
+  padding: 0 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: $card;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.navbar__logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: $primary;
+  transition: $transition;
+
+  &:hover {
+    color: $secondary;
+  }
+}
+
+.navbar__links {
+  display: flex;
+  gap: 30px;
+}
+
+.navbar__link {
+  color: $text-secondary;
+  font-weight: 500;
+  transition: $transition;
+
+  &:hover {
+    color: $text;
+  }
+
+  &--active {
+    color: $primary;
+  }
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.navbar__profile {
+  color: $text-secondary;
+  font-weight: 500;
+  transition: $transition;
+
+  &:hover {
+    color: $text;
+  }
+}
+
+.navbar__login {
+  background: $primary;
+  color: white;
+  padding: 12px 24px;
+  border-radius: $radius;
+  font-weight: 600;
+  transition: $transition;
+
+  &:hover {
+    background: $secondary;
+  }
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    padding: 0 24px;
+    gap: 16px;
+  }
+
+  .navbar__links {
+    gap: 16px;
+    font-size: 0.9rem;
+  }
+}

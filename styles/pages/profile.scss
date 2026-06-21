@@ -1,0 +1,106 @@
+@use "../variables" as *;
+
+.profile__layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.profile__sidebar {
+  text-align: center;
+
+  h2 {
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+  }
+}
+
+.profile__avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, $primary, $secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 auto 16px;
+}
+
+.profile__email {
+  color: $text-secondary;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.profile__member {
+  color: $text-muted;
+  font-size: 0.8rem;
+  margin-bottom: 24px;
+}
+
+.profile__metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid $border;
+}
+
+.profile__metric {
+  span {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $primary;
+  }
+
+  small {
+    font-size: 0.75rem;
+    color: $text-muted;
+  }
+}
+
+.profile__form {
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid $border;
+
+    &:not(:first-child) {
+      margin-top: 32px;
+    }
+  }
+}
+
+.profile__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profile__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.profile__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+  .profile__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile__row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,147 @@
+@use "../variables" as *;
+
+.exercise-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 20px;
+
+    &--beginner {
+      background: rgba(34, 197, 94, 0.15);
+      color: $primary;
+    }
+
+    &--intermediate {
+      background: rgba(245, 158, 11, 0.15);
+      color: $warning;
+    }
+
+    &--advanced {
+      background: rgba(239, 68, 68, 0.15);
+      color: $danger;
+    }
+  }
+
+  &__muscle {
+    font-size: 0.8rem;
+    color: $text-muted;
+  }
+
+  &__name {
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid $border;
+    border-bottom: 1px solid $border;
+  }
+
+  &__stat {
+    text-align: center;
+  }
+
+  &__stat-value {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: $primary;
+  }
+
+  &__stat-label {
+    font-size: 0.75rem;
+    color: $text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__btn {
+    position: relative;
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(
+      135deg,
+      rgba(34, 197, 94, 0.14),
+      rgba(22, 163, 74, 0.22)
+    );
+    color: $primary;
+    border-radius: $radius-sm;
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    transition: $transition;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: $shadow-sm;
+
+    &::after {
+      content: "→";
+      display: inline-block;
+      margin-left: 8px;
+      transition: $transition;
+    }
+
+    &:hover {
+      background: linear-gradient(135deg, $primary, $secondary);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(34, 197, 94, 0.25);
+
+      &::after {
+        transform: translateX(3px);
+      }
+    }
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: $shadow-sm;
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgba(34, 197, 94, 0.55);
+      outline-offset: 3px;
+    }
+
+    &--logging {
+      background: linear-gradient(135deg, $primary, $secondary);
+      color: white;
+      box-shadow: 0 12px 24px rgba(34, 197, 94, 0.28);
+      animation: exercise-log-pulse 0.85s ease;
+
+      &::after {
+        content: "✓";
+        margin-left: 8px;
+        transform: none;
+      }
+    }
+  }
+}
+
+@keyframes exercise-log-pulse {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
