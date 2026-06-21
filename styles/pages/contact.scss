@@ -1,0 +1,247 @@
+@use "../variables" as *;
+
+.contact {
+  padding-top: 44px;
+  padding-bottom: 56px;
+}
+
+.contact__hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.contact__hero-copy {
+  h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 10px 0 16px;
+    background: linear-gradient(135deg, $text 0%, $primary 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  p {
+    max-width: 54ch;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+}
+
+.contact__eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $primary;
+}
+
+.contact__support {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.contact__support-card {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(34, 197, 94, 0.12),
+      transparent 60%
+    );
+    opacity: 0;
+    transition: $transition;
+    pointer-events: none;
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+
+  h3 {
+    margin-top: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  strong {
+    display: block;
+    margin: 6px 0 8px;
+    color: $primary;
+  }
+
+  p {
+    font-size: 0.9rem;
+  }
+}
+
+.contact__support-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(34, 197, 94, 0.12);
+  font-size: 1.2rem;
+}
+
+.contact__content {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.contact__form-card,
+.contact__aside {
+  position: relative;
+  overflow: hidden;
+}
+
+.contact__form-header {
+  margin-bottom: 24px;
+
+  h2 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  p {
+    color: $text-secondary;
+  }
+}
+
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact__form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.contact__message-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $text-secondary;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 160px;
+    background: $dark-light;
+    border: 1px solid $border;
+    border-radius: $radius-sm;
+    padding: 12px 16px;
+    color: $text;
+    font-size: 1rem;
+    transition: $transition;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+    }
+  }
+}
+
+.contact__form-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.contact__success {
+  font-size: 0.9rem;
+  color: $primary;
+  font-weight: 600;
+}
+
+.contact__aside {
+  h2 {
+    margin-top: 14px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  li {
+    padding-left: 18px;
+    position: relative;
+    color: $text-secondary;
+    line-height: 1.6;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.7em;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, $primary, $secondary);
+    }
+  }
+}
+
+.contact__aside-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $primary;
+}
+
+@media (max-width: 1024px) {
+  .contact__hero,
+  .contact__content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact {
+    padding-top: 28px;
+  }
+
+  .contact__hero-copy h1 {
+    font-size: 2.2rem;
+  }
+
+  .contact__form-grid {
+    grid-template-columns: 1fr;
+  }
+}

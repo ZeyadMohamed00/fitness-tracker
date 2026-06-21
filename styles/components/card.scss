@@ -1,0 +1,16 @@
+@use "../variables" as *;
+
+.card {
+  background: $card;
+  border: 1px solid $border;
+  border-radius: $radius;
+  padding: 24px;
+  transition: $transition;
+
+  &--hover:hover {
+    background: $card-hover;
+    border-color: $border-light;
+    transform: translateY(-2px);
+    box-shadow: $shadow-sm;
+  }
+}

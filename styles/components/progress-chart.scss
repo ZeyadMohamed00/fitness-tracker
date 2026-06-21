@@ -1,0 +1,80 @@
+@use "../variables" as *;
+
+.progress-chart {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(34, 197, 94, 0.12),
+      transparent 56%
+    );
+    opacity: 0;
+    transition: $transition;
+    pointer-events: none;
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+
+  &__header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    p {
+      font-size: 0.85rem;
+      color: $text-muted;
+    }
+  }
+
+  &__heading {
+    min-width: 0;
+  }
+
+  &__badge {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $primary;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.18);
+    padding: 6px 10px;
+    border-radius: 999px;
+  }
+
+  &__canvas {
+    height: 260px;
+    position: relative;
+    filter: saturate(1.05);
+    transition: $transition;
+  }
+
+  &:hover &__canvas {
+    transform: scale(1.01);
+  }
+
+  &__unit {
+    display: block;
+    margin-top: 12px;
+    font-size: 0.75rem;
+    color: $text-muted;
+    text-align: right;
+  }
+}

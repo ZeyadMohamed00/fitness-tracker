@@ -1,0 +1,60 @@
+@use "../variables" as *;
+
+.progress__stats {
+  margin-bottom: 40px;
+}
+
+.progress__stats > * {
+  animation: progress-rise 0.55s ease both;
+}
+
+.progress__stats > *:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.progress__stats > *:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.progress__stats > *:nth-child(3) {
+  animation-delay: 0.19s;
+}
+
+.progress__stats > *:nth-child(4) {
+  animation-delay: 0.26s;
+}
+
+.progress__charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.progress__charts > * {
+  animation: progress-rise 0.65s ease both;
+}
+
+.progress__charts > *:nth-child(1) {
+  animation-delay: 0.12s;
+}
+
+.progress__charts > *:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+@media (max-width: 900px) {
+  .progress__charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes progress-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
